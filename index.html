@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description"
+		content="SPAD - Web Audio APIを活用したミニマルなマルチタッチ・ポリフォニック・シンセサイザーパッド。直感的なタッチ＆ドラッグによる音程とフィルター（ワウ）の演奏、およびリアルタイムな音波ビジュアライズが楽しめます。">
+	<link href="./css/style.css?v=20260611" rel="stylesheet" type="text/css">
+	<title>SPAD</title>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.8/dist/cdn.min.js"></script>
+</head>
+
+<body x-data="datas">
+	<h1 class="sr-only"
+		style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">
+		SPAD</h1>
+	<div class="loader-overlay" x-show="loading" x-transition.opacity.duration.300ms>
+		<div class="loader-content">
+			<h2>SPAD</h2>
+			<div class="spinner"></div>
+			<p>LOADING...</p>
+		</div>
+	</div>
+	<div class="pad-wrap">
+		<div>
+			<div class="preset-container">
+				<h3>PRESET</h3>
+				<select x-model.number="selected_preset" @change="loadPreset($data)" class="selected_preset">
+					<template x-for="(preset, index) in presets">
+						<option :value="index" x-text="preset.name"></option>
+					</template>
+				</select>
+			</div>
+			<div class="pad" id="xy-pad">
+				<canvas id="waveform1"></canvas>
+				<div class="pad-grid"></div>
+				<div class="pad-info">
+					<div class="pad-info-row">Note: <strong id="xy-note">-</strong></div>
+					<div class="pad-info-row">Pitch: <strong id="xy-pitch">- Hz</strong></div>
+					<div class="pad-info-row">Cutoff: <strong id="xy-filter">- Hz</strong></div>
+				</div>
+				<div class="pad-label-y">PITCH</div>
+				<div class="pad-label-x">FILTER CUTOFF (WAH)</div>
+			</div>
+		</div>
+	</div>
+</body>
+<script src="./js/synth.js"></script>
+
+</html>
